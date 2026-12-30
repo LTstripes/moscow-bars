@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 226" fill="#fff6dd" stroke="#18141e" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3" cy="3" r="1.4" fill="#18141e" stroke="none"/>
+    </pattern>
+    <path id="spark" d="M0-13Q2-2 10 0Q2 2 0 13Q-2 2-10 0Q-2-2 0-13Z" stroke-width="2.5"/>
+    <g id="dome">
+      <path d="M0-36V-23M-6-31H6" stroke-width="3.3"/>
+      <path d="M-12 12C-37-5-1-19 0-24C4-16 35-5 12 12Z"/>
+      <path d="M-14 11H14V41H-14Z" fill="#ff5b34"/>
+      <path d="M-7 21v10M6 21v10" stroke-width="5" stroke="#fff6dd"/>
+      <path d="M-16 13H16M-17 39H17"/>
+    </g>
+    <g id="merlon"><path d="M0 0V-15L9-10L17-15V0" fill="#ff5b34"/></g>
+  </defs>
+  <ellipse cx="123" cy="210" rx="106" ry="7" fill="#18141e" stroke="none"/>
+  <ellipse cx="123" cy="216" rx="93" ry="7" fill="url(#dots)" stroke="none"/>
+  <g transform="rotate(-6 63 202)">
+    <path d="M45 113L65 29L86 113" fill="#24ae83"/>
+    <path d="M59 85L66 55 73 85" fill="none" stroke="#fff6dd" stroke-width="3"/>
+    <path d="M65 40V18M41 88v14M90 88v14" stroke-width="3"/>
+    <path d="M65 1 70 13 82 14 73 23 76 35 65 28 54 35 57 23 47 14 61 13Z" fill="#ffda35" stroke-width="4"/>
+    <path d="M35 144V98L41 87 48 98H83L90 87 96 98V144" fill="#ff5b34"/>
+    <path d="M31 105H99M30 144H101M31 152H101" stroke-width="6"/>
+    <path d="M30 144H102V152H30Z"/>
+    <path d="M35 152H96V208H35Z" fill="#ff5b34"/>
+    <path d="M78 153H95V205H78Z" fill="url(#dots)" stroke="none"/>
+    <circle cx="65" cy="124" r="18" fill="#ffda35"/>
+    <circle cx="65" cy="124" r="13" stroke-width="2.5"/>
+    <path d="M65 115V124L73 128" fill="none" stroke-width="3"/>
+    <path d="M51 208V183Q51 171 65 164Q79 171 79 183V208" fill="#18141e"/>
+    <path d="M45 159H85M41 114V135M90 114V135" stroke="#fff6dd" stroke-width="3"/>
+  </g>
+  <g transform="rotate(5 164 196)">
+    <path d="M128 156L155 64 184 156Z" fill="#ff5b34"/>
+    <path d="M143 124 155 87 167 124 155 144Z" fill="#ffda35" stroke-width="3"/>
+    <path d="M140 115H170M135 130H174" fill="none" stroke-width="3"/>
+    <g transform="translate(155 60) scale(.72)">
+      <use href="#dome" fill="#ffda35"/>
+      <path d="M-11 8C-23-3 0-10 0-20Q-9-2 0 6Q9-10 1-20Q22-4 11 8" fill="#ff91b9" stroke-width="3"/>
+    </g>
+    <g transform="translate(112 138) rotate(-5)">
+      <use href="#dome" fill="#25bd83"/>
+      <path d="M-14 7Q-15-8 3-19M0 8Q3-3 14-8" fill="none" stroke="#fff6dd" stroke-width="5"/>
+    </g>
+    <g transform="translate(194 132) rotate(4)">
+      <use href="#dome" fill="#ff91b9"/>
+      <path d="M-16 2L-6-4 4 3 15-4M-5-13 0-10 6-14" fill="none" stroke="#18141e" stroke-width="3.5"/>
+    </g>
+    <path d="M92 208V174L111 156 131 174H177L195 156 215 174V208Z" fill="#ffda35"/>
+    <path d="M101 200V179L111 169 121 179V200M185 200V177L195 169 205 177V200" fill="#ff5b34"/>
+    <g transform="translate(154 123) scale(1.32)">
+      <use href="#dome" fill="#6762dd"/>
+      <path d="M-14 5C1 1-7-9 2-18M-2 8C15 1 2-5 12-10M10 8 15 4" fill="none" stroke="#fff6dd" stroke-width="4.3"/>
+    </g>
+    <path d="M126 208V179L154 157 181 179V208Z" fill="#ff5b34"/>
+    <path d="M140 208V185Q153 164 167 185V208" fill="#18141e"/>
+    <path d="M92 199H123M185 199H215M154 178V194" stroke="#fff6dd" stroke-width="4"/>
+  </g>
+  <path d="M5 204V182H40V204ZM74 209V191H110V209Z" fill="#ff5b34"/>
+  <use href="#merlon" x="5" y="183"/><use href="#merlon" x="23" y="183"/>
+  <use href="#merlon" x="74" y="192"/><use href="#merlon" x="92" y="192"/>
+  <path d="M4 191H40M75 200H110" stroke-width="3"/>
+  <use href="#spark" x="110" y="62" fill="#ffda35"/>
+  <use href="#spark" x="217" y="76" fill="#18141e"/>
+  <use href="#spark" x="194" y="54" fill="#fff6dd" transform="translate(58 16) scale(.7)"/>
+  <path d="M76 40 89 31M80 51 96 48M15 64 6 56" stroke-width="4"/>
+</svg>

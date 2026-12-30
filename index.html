@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2318141e' stroke-width='4' fill='%23ffda35'/%3E%3Cpath d='M14 11v6M25 11v6M10 23Q20 38 30 23' fill='none' stroke='%2318141e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#fff6dd">
+  <meta name="referrer" content="no-referrer">
+  <meta name="guide-public-url" content="https://ltstripes.github.io/moscow-bars/">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Четыре прогулки по Москве, 24 бара и задания для компании. Выбирай маршрут и зови друзей.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="По барам Москвы · Путеводитель">
+  <meta property="og:description" content="Четыре прогулки по Москве, 24 бара и задания для компании. Выбирай маршрут и зови друзей.">
+  <meta property="og:image" content="https://ltstripes.github.io/moscow-bars/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="По барам Москвы. 4 маршрута и 24 бара.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>По барам Москвы · Путеводитель</title>
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="winter.css">
+  <script defer src="routes.js"></script>
+  <script defer src="locations.js"></script>
+  <script defer src="mascots.js"></script>
+  <script defer src="posters.js"></script>
+  <script defer src="stories.js"></script>
+  <script defer src="sights.js"></script>
+  <script defer src="family-paths.js"></script>
+  <script defer src="city-paths.js"></script>
+  <script defer src="walks.js"></script>
+  <script defer src="family.js"></script>
+  <script defer src="winter-paths.js"></script>
+  <script defer src="winter.js"></script>
+  <script defer src="walk.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="share.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <filter id="snow-map" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix values=".611 .063 .726 0 -.487  .226 .741 -.28 0 .215  .375 -.041 .215 0 .486  0 0 0 1 0"/>
+      </filter>
+      <path id="h" d="M0 0H29V35H45V0H74V100H45V61H29V100H0Z"/>
+      <path id="a" fill-rule="evenodd" d="M-1 100 19 0H63L82 100H52L50 84H31L29 100ZM33 62H48L41 20Z"/>
+      <path id="o" fill-rule="evenodd" d="M41-2Q82-2 82 50T41 102 0 50 41-2ZM41 21Q30 21 30 50T41 79 52 50 41 21Z"/>
+      <path id="d" fill-rule="evenodd" d="M0 76H8Q18 55 17 0H83V76H91V110H67V100H24V110H0ZM37 76H54V24H44Q43 55 37 76Z"/>
+      <path id="y" d="M0 0H31L42 46 52 0H82L53 84Q47 104 12 100V77Q28 77 27 71Z"/>
+      <path id="i" d="M0 0H28L26 52 51 0H78V100H50L52 50 28 100H0Z"/>
+      <path id="b" fill-rule="evenodd" d="M0 0H37Q76 0 76 25Q76 42 59 48Q79 52 79 72Q79 100 41 100H0ZM29 20V39H36Q48 39 48 29T36 20ZM29 59V80H37Q49 80 49 69T37 59Z"/>
+      <path id="be" fill-rule="evenodd" d="M0 0H71V22H29V35H38Q77 35 77 67T38 100H0ZM29 56V79H36Q48 79 48 67T36 56Z"/>
+      <path id="g" d="M0 0H65V25H30V100H0Z"/>
+      <path id="s" d="M79 39H48Q48 22 41 22Q30 22 30 50T41 78Q48 78 49 60H79Q79 102 41 102Q0 102 0 50T41-2Q79-2 79 39Z"/>
+      <path id="t" d="M0 0H77V25H53V100H24V25H0Z"/>
+      <path id="ya" fill-rule="evenodd" d="M79 0V100H49V67H43L31 100H-1L17 61Q1 53 1 32Q1 0 42 0ZM49 22H43Q30 22 30 34T43 46H49Z"/>
+      <path id="x" d="M0 0H32L42 27 53 0H85L61 49 86 100H54L42 72 31 100H-1L24 50Z"/>
+      <path id="p" d="M0 0H75V100H46V26H29V100H0Z"/>
+      <path id="ts" d="M0 0H29V75H46V0H75V75H85V110H60V100H0Z"/>
+      <path id="yy" fill-rule="evenodd" d="M0 0H28V33H36Q73 33 73 66T36 100H0ZM28 54V79H33Q45 79 45 66T33 54ZM77 0H105V100H77Z"/>
+      <path id="k" d="M0 0H29V36H33L49 0H81L58 48 83 100H49L33 62H29V100H0Z"/>
+      <path id="l" d="M0 100V75Q12 75 13 59L16 0H82V100H53V25H42L40 65Q39 104 0 100Z"/>
+      <path id="r" fill-rule="evenodd" d="M0 0H37Q77 0 77 34T37 68H29V100H0ZM29 22V47H35Q47 47 47 34T35 22Z"/>
+      <path id="f" fill-rule="evenodd" d="M38 0H66V9Q105 9 105 50T66 91V100H38V91Q0 91 0 50T38 9ZM38 30Q26 30 26 50T38 70ZM66 30V70Q79 70 79 50T66 30Z"/>
+      <path id="m" d="M0 0H39L50 48 61 0H100V100H74V41L61 100H39L26 41V100H0Z"/>
+      <g id="pointer" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M3 12H21M14 5L21 12L14 19"/>
+      </g>
+      <g id="location" stroke="currentColor" stroke-width="2" fill="none">
+        <path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 0 1 16 0Z"/>
+        <circle cx="12" cy="10" r="2.8"/>
+      </g>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a href="?" class="brand display" aria-label="Путеводитель, на главную">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="m24 1 5 4 7-1 2 6 6 2-1 7 4 5-4 5 1 7-6 2-2 6-7-1-5 4-5-4-7 1-2-6-6-2 1-7-4-5 4-5-1-7 6-2 2-6 7 1Z" fill="var(--ink)"/>
+          <g transform="rotate(-12 24 24)">
+            <circle cx="24" cy="24" r="16" fill="var(--sun)"/>
+            <path d="M14 26Q24 43 34 26" stroke="var(--ink)" fill="none" stroke-width="3.4" stroke-linecap="round"/>
+            <ellipse cx="19" cy="19" rx="2.5" ry="5"/><ellipse cx="29" cy="19" rx="2.5" ry="5"/>
+          </g>
+        </svg>
+        Путеводитель
+      </a>
+      <button class="city" disabled aria-label="Город Москва. Другие города пока недоступны">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#location"/></svg>
+        Москва
+      </button>
+      <button type="button" class="share" hidden data-share>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5Q3 7 14 7V2.5l8 8-8 8v-5Q8 13 2.5 19.5Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+        Поделиться
+      </button>
+    </div>
+  </header>
+  <main id="home" hidden>
+    <div class="cover serrated">
+      <div class="wrap scene">
+        <div class="town" aria-hidden="true">
+          <img src="moscow.svg" alt="">
+          <img class="square" src="square.svg" alt="">
+          <img class="boat" src="boat.svg" alt="">
+        </div>
+        <div class="headline">
+          <h1><span class="visually-hidden">По барам Москвы</span></h1>
+          <p class="tape display"></p>
+        </div>
+        <div class="lead-mug"></div>
+      </div>
+    </div>
+    <section class="wrap choices" aria-labelledby="routes-heading">
+      <h2 id="routes-heading" class="display">Выбирай маршрут
+        <svg viewBox="0 0 70 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 16Q26 32 35 14C44-4 18 1 29 23Q36 37 64 28M51 21l14 7-12 10"/>
+        </svg>
+      </h2>
+      <nav class="tickets" aria-label="Маршруты Москвы"></nav>
+    </section>
+  </main>
+
+  <main id="route" hidden>
+    <div class="poster serrated">
+      <div class="wrap hero">
+        <a href="?" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pointer"/></svg>Все маршруты</a>
+        <h1><span class="visually-hidden"></span></h1>
+        <div class="route-intro">
+          <p class="intro"></p>
+          <p class="description"></p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap itinerary">
+      <div class="map-block">
+        <div class="walk-tabs" role="group" aria-label="Участок маршрута" hidden></div>
+        <div class="preview-stop" aria-live="polite"></div>
+        <div class="leg-names" aria-live="polite" hidden></div>
+        <div class="chart" role="group" aria-label="Карта Москвы. Выбери бар по номеру" tabindex="0">
+          <img class="base-map" src="moscow.svg" draggable="false" alt="">
+          <img class="base-map detail-map city-detail" src="city-detail.svg" loading="lazy" width="3072" height="3072" draggable="false" hidden alt="">
+          <img class="base-map detail-map family-detail" src="family-detail.svg" loading="lazy" width="3072" height="3072" draggable="false" hidden alt="">
+          <img class="base-map detail-map winter-detail" src="winter-detail.svg" loading="lazy" width="3072" height="3072" draggable="false" hidden alt="">
+          <svg class="overlay" aria-hidden="true" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <defs>
+              <g id="tower" stroke-width="4.6">
+                <path d="M-31 21V-26H36V21M-13-30V-65H16V-30" fill="var(--hot)"/>
+                <path d="m-18-65 19-33 20 33ZM-37 22H41M-34-29H38" fill="var(--pink)"/>
+                <path d="M1-90V-106" stroke-width="3"/>
+                <path d="m1-115 3 8 10-1-8 6 3 8-8-5-8 5 2-8-7-6 10 1Z" fill="var(--sun)" stroke-width="2.8"/>
+                <circle cx="1" cy="-47" r="10" fill="var(--paper)" stroke-width="3.4"/>
+                <path d="M1-53V-46L5-44" stroke-width="2.8"/>
+                <path d="M-8 22V6Q0-14 10 6V22Z" fill="var(--ink)" stroke-width="3"/>
+                <path d="M-18-16V-6M0-16V-11M21-16V-6" stroke="var(--paper)" stroke-width="6"/>
+              </g>
+              <g id="moon" stroke-width="4.6">
+                <path d="M4-43Q-15 15 43 15Q16 57-26 29Q-64-8 4-43Z" fill="var(--sun)"/>
+                <path d="M-22-6V2M-31-4V2M-26 13Q-19 19-11 10" stroke-width="4"/>
+                <path d="M20-32v20M10-22H30M51-11V4M43-4H58" stroke-width="4.4"/>
+              </g>
+            </defs>
+            <defs><path id="path"/></defs>
+            <g class="route-line"><use href="#path" stroke="var(--sun)" stroke-width="9"/><use href="#path" stroke-width="4.5" stroke-dasharray="5 10"/></g>
+            <g id="walk-marks"></g>
+            <g id="stations"></g>
+            <g id="leaders" stroke-width="2.5"></g>
+          </svg>
+        </div>
+        <div class="map-buttons">
+          <button class="fit" type="button">
+            <svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M21 15V21H15"/></svg>
+            К бару №1
+          </button>
+          <button class="minus" type="button" aria-label="Отдалить карту">−</button>
+          <button class="plus" type="button" aria-label="Приблизить карту">+</button>
+        </div>
+        <div class="walk-info" hidden aria-live="polite"></div>
+        <div class="legend">Пунктир показывает порядок баров</div>
+        <div class="credits"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a></div>
+      </div>
+      <section class="notes" aria-labelledby="heading">
+        <h2 id="heading" class="display">Куда идём?
+          <svg viewBox="0 0 70 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16Q26 32 35 14C44-4 18 1 29 23Q36 37 64 28M51 21l14 7-12 10"/>
+          </svg>
+        </h2>
+        <ol class="stops"></ol>
+      </section>
+    </div>
+    <section class="wrap scenic" hidden aria-labelledby="scenic-title">
+      <h2 id="scenic-title" class="display">Смотри по сторонам</h2>
+      <div class="scenic-list"></div>
+    </section>
+    <nav class="wrap other" aria-label="Другие маршруты">
+      <h2 class="display">А в следующий раз?</h2>
+    </nav>
+  </main>
+
+  <dialog id="bar" aria-labelledby="bar-title">
+    <div class="bar-head">
+      <div class="step"></div>
+      <button type="button" class="close" aria-label="Закрыть карточку">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <article>
+      <div class="gallery" role="group" aria-label="Фотографии бара">
+        <img width="1200" height="800" alt="">
+        <div class="pager">
+          <button type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pointer"/></svg></button>
+          <span aria-live="polite"></span>
+          <button type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pointer"/></svg></button>
+        </div>
+      </div>
+      <div class="reading">
+        <h2 id="bar-title" class="display"></h2>
+        <a class="address" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#location"/></svg><span></span></a>
+        <div class="bar-actions">
+          <a class="directions" target="_blank" rel="noopener">Как дойти</a>
+          <button type="button" class="here" data-share="here" hidden>
+            <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2C6 2 2 5.8 2 10.6Q2 15 6 17L5 22L12 19Q24 19 24 10.6C24 5.5 20 2 13 2Z"/>
+              <path d="M8 11h.1m4.9 0h.1m4.9 0h.1" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            Мы здесь
+          </button>
+        </div>
+        <p class="stop-note"></p>
+        <button type="button" class="stamp" hidden></button>
+        <div class="story"></div>
+        <aside class="game" hidden>
+          <strong><svg aria-hidden="true" viewBox="0 0 42 24"><g stroke="currentColor" stroke-width="2.5" fill="white"><ellipse cx="11" cy="12" rx="9" ry="10"/><ellipse cx="31" cy="12" rx="9" ry="10"/></g><g fill="currentColor"><ellipse cx="14" cy="13" rx="4" ry="6"/><ellipse cx="34" cy="13" rx="4" ry="6"/></g></svg>На спор</strong>
+          <p></p>
+          <details><summary>Подсказка</summary><span></span></details>
+        </aside>
+        <div class="links">
+          <a class="review-tg" target="_blank" rel="noopener" hidden></a>
+          <a class="review-ig" target="_blank" rel="noopener" hidden>Обзор в Instagram</a>
+          <a class="source" target="_blank" rel="noopener"></a>
+          <a class="instagram" target="_blank" rel="noopener" hidden>Instagram бара</a>
+        </div>
+      </div>
+    </article>
+    <button type="button" class="next"></button>
+  </dialog>
+  <footer class="wrap">
+    <p>Тестовая версия для друзей · 18+. Перед выходом проверь часы работы.</p>
+  </footer>
+</body>
+</html>

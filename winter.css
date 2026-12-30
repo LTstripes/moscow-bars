@@ -1,0 +1,93 @@
+/* Новогодний выпуск */
+[data-theme=winter] {
+  --theme:#98dbff;
+  --print:radial-gradient(circle,#fff 0 12%,transparent 13%) 0 0 / 33px 31px,
+    radial-gradient(circle,#fff 0 9%,transparent 10%) 10px 14px / 27px 41px;
+}
+.tickets:has(.ticket:nth-child(4)) {grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+.tickets:has(.ticket:nth-child(4)) .ticket-end {gap:5%; font-size:clamp(14px,1.22vw,16px)}
+.ticket[data-theme=winter] {position:relative; background:var(--print),var(--theme)}
+.winter-badge {
+  position:absolute; right:5%; top:-12px; background:var(--pink); padding:3px 12px;
+  border:2px solid; box-shadow:1px 2px; border-radius:16px; font-size:14px;
+  font-weight:900; transform:rotate(4deg); line-height:1.1;
+}
+[data-theme=winter] .hero {position:relative}
+[data-theme=winter] .hero::before {opacity:.86}
+[data-theme=winter] .hero .art {margin-top:12%; width:92%; filter:drop-shadow(3px 3px 0 var(--paper)) drop-shadow(-2px -2px 0 var(--paper))}
+.garland {position:absolute; top:0; right:-2%; width:49%; overflow:visible}
+.winter-dates {
+  display:flex; align-items:center; gap:12px; margin:12px 0 15px; text-wrap:pretty;
+  padding:10px 20px 11px 13px; border:2px solid; box-shadow:3px 3px var(--ink);
+  background:var(--paper); border-radius:15px; font-size:clamp(15px,1.25vw,17px);
+}
+.winter-dates strong {font-weight:900; text-transform:uppercase; letter-spacing:.07em; font-size:.8em}
+.winter-dates svg {width:43px; flex:none; transform:rotate(-9deg)}
+[data-theme=winter] .chart {aspect-ratio:1/1.06; background:var(--theme)}
+[data-theme=winter] .chart .base-map {filter:url(#snow-map)}
+[data-theme=winter] .walk-tabs {display:grid; grid-template-columns:1.6fr repeat(4,1fr)}
+[data-theme=winter] .walk-tabs button:first-child {grid-row:span 2; height:100%; border-radius:18px; padding-inline:7px}
+[data-theme=winter] .walk-tabs button {min-height:42px}
+[data-theme=winter] .totals {font-weight:bold}
+.evening {display:flex; flex-wrap:wrap; align-items:center; gap:6px 11px; padding:11px 5px;
+  font-size:15px; font-weight:bold; background:var(--theme); border-bottom:2px solid}
+.evening b {font-style:italic; font-size:18px; letter-spacing:-.04em}
+.evening a {padding:5px 0; margin-left:auto; font-size:14px}
+.between-days {display:block; margin:4px 0 7px 46px; font-size:14px; font-style:italic}
+.winter-sheet {margin:0 0 18px; border:2px solid; background:#fffaf0; border-radius:16px; box-shadow:3px 3px}
+.winter-sheet summary {padding:10px 14px; min-height:44px; cursor:pointer; font-weight:900; font-size:18px; letter-spacing:-.02em}
+.winter-sheet summary b {float:right; border-radius:20px; background:var(--sun); border:2px solid; padding:1px 9px; font-size:15px}
+.winter-sheet p,.winter-sheet small {display:block; margin:0 12px 12px; font-size:14px}
+.winter-sheet p {border-top:2px dashed; padding-top:10px}
+.stamp-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:10px}
+.stamp-grid button {
+  border:1.8px solid; background:var(--paper); min-height:84px; padding:6px 2px;
+  font-weight:bold; line-height:1.12; letter-spacing:-.02em; border-radius:12px;
+  font-size:clamp(14px,1.23vw,16px); overflow-wrap:anywhere;
+}
+.stamp-grid button::before,.stamp::before {
+  content:''; display:block; width:24px; height:24px; line-height:24px;
+  border:2px dashed; border-radius:50%; margin:0 auto 5px;
+}
+.stamp-grid button[aria-pressed=true],.stamp[aria-pressed=true] {background:#9aebc3}
+.stamp-grid button[aria-pressed=true]::before,.stamp[aria-pressed=true]::before,.visited .num::after {
+  content:'✓'; font-weight:900; font-size:20px; text-align:center; border:2px solid;
+  background:var(--sun); border-radius:50%; transform:rotate(-10deg);
+}
+.stamp {display:flex; align-items:center; gap:7px; padding:6px 12px; min-height:44px;
+  border-radius:22px; border:2px solid; font-weight:bold; margin:15px 0 4px; font-size:15px}
+.stamp::before {display:inline-block; margin:0; width:21px; height:21px; line-height:21px}
+.stamp:is(:hover,:focus-visible),.stamp-grid button:is(:hover,:focus-visible) {border-style:dashed}
+.visited .num {position:relative}
+.visited .num::after {position:absolute; right:-6px; bottom:-6px; font-size:13px; width:17px; line-height:17px}
+@media (min-width:731px) and (max-width:1050px) {
+  .tickets:has(.ticket:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+  [data-theme=winter] .totals {font-size:clamp(14px,1.85vw,15px); gap:.38em; padding-inline:9px}
+  .winter-dates {gap:7px; padding:8px 10px; font-size:14px}
+  .winter-dates svg {width:32px}
+}
+@media (max-width:730px) {
+  .tickets:has(.ticket:nth-child(4)) {grid-template-columns:1fr; gap:16px}
+  .tickets:has(.ticket:nth-child(4)) .ticket-end {font-size:clamp(13px,3.45vw,16px)}
+  .ticket[data-theme=winter] {margin-top:6px}
+  .winter-badge {top:-10px; padding:2px 11px; font-size:13px; right:2%; transform:rotate(3deg)}
+  [data-theme=winter] .hero .art {width:102%; margin-top:15%}
+  [data-theme=winter] .hero h1 {align-self:center}
+  .garland {right:-5%}
+  .winter-dates {gap:10px; padding:7px 10px; font-size:14px; margin-top:12px; width:100%}
+  .winter-dates svg {width:35px}
+  [data-theme=winter] .totals {font-size:clamp(12px,3.45vw,16px); padding-inline:9px; gap:.38em}
+}
+@media (max-width:405px),(min-width:731px) and (max-width:1000px) {
+  .stamp-grid {gap:4px; margin:6px}
+  .stamp-grid button {font-size:clamp(11px,3.15vw,13px)}
+  .evening {font-size:13px; gap:6px}
+  .evening b {font-size:16px}
+  .evening a {font-size:13px}
+}
+@media (max-width:359px) {
+  .winter-dates {gap:7px; padding:8px; font-size:13px}
+  .winter-dates svg {width:27px}
+  .winter-sheet summary {font-size:16px}
+  [data-theme=winter] .totals {font-size:12px; gap:.3em; padding-inline:6px}
+}

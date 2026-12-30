@@ -1,0 +1,157 @@
+.map-block {min-width:0}
+.chart {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:1.31;
+  background:#ffdbac; border:2.5px solid; border-radius:22px; box-shadow:3px 4px var(--ink);
+  touch-action:pan-y; user-select:none; -webkit-user-select:none;
+}
+.chart.enlarged {touch-action:none; cursor:grab}
+.chart.enlarged:active {cursor:grabbing}
+.chart .base-map, .chart .overlay {position:absolute; inset:0; pointer-events:none; width:100%; height:100%}
+.chart .base-map {transform-origin:0 0; height:auto}
+.chart .pin[aria-pressed=true] {z-index:1}
+.chart .pin[hidden] {display:none}
+.map-buttons {display:flex; gap:9px; align-items:center; margin:13px 0 0}
+.map-buttons button {
+  display:flex; gap:8px; align-items:center; justify-content:center; font-size:27px;
+  border:2px solid; box-shadow:2px 2px var(--ink); font-weight:900;
+  background:var(--paper); border-radius:50%; width:44px; height:44px;
+}
+.map-buttons svg {width:19px}
+.map-buttons .fit {
+  width:auto; border-radius:30px; font-size:15px; padding:0 14px;
+  margin-right:auto; background:var(--theme)
+}
+.map-buttons button:disabled {opacity:.48; cursor:default}
+.map-buttons button:enabled:hover {background:var(--sun)}
+.legend {display:flex; align-items:center; gap:7px; font-size:13px; margin:14px 0 0}
+.legend::before {content:''; width:32px; height:3px; border-block:2px solid var(--sun);
+  background:repeating-linear-gradient(90deg,var(--ink) 0 5px,var(--sun) 5px 9px); border-radius:5px}
+.credits {margin:6px 0 0; font-size:11px; line-height:1.5; color:#504449; text-wrap:balance}
+.credits a {display:inline-block; text-underline-offset:2px}
+.preview-stop:not(:empty),.leg-names {
+  display:flex; align-items:center; gap:10px; margin:0 0 13px;
+  font-size:clamp(16px,1.45vw,18px); font-weight:900; letter-spacing:-.025em;
+}
+.preview-stop button,.leg-names button {
+  min-height:50px; display:flex; text-align:left; align-items:center; gap:8px; flex:1;
+  padding:6px 11px 6px 7px; background:#fffaf0; border:2px solid; border-radius:15px;
+  line-height:1.1; box-shadow:2px 2px var(--ink); min-width:0;
+}
+.preview-stop .num,.leg-names .num {background:var(--sun); width:29px; height:29px; font-size:17px}
+.preview-stop a {flex:none; font-size:15px; text-underline-offset:3px; padding:11px 0}
+.preview-stop svg,.leg-names svg {flex:none; width:23px; margin-left:auto}
+.leg-names button {flex-basis:auto}
+.leg-names svg {width:21px}
+.preview-stop button:hover,.leg-names button:hover,.leg-names button.selected {background:var(--theme)}
+@media (max-width:730px) {
+  .chart {aspect-ratio:1.15}
+  .credits {font-size:10px; margin:5px 0 0}
+  .preview-stop a {font-size:14px}
+}
+@media (max-width:950px) {
+  .leg-names {font-size:14px; gap:6px}
+  .leg-names button {padding:5px 8px 5px 5px; gap:5px}
+  .leg-names .num {width:24px; height:24px; font-size:15px}
+  .leg-names svg {width:16px}
+}
+@media (max-width:369px),(min-width:731px) and (max-width:810px) {
+  .leg-names {flex-direction:column; align-items:stretch; gap:4px}
+  .leg-names button {flex:auto; min-height:38px}
+  .leg-names svg {display:none}
+  .preview-stop:not(:empty) {font-size:14px}
+  .preview-stop a {font-size:13px}
+}
+.pin {position:absolute; display:grid; place-items:center; left:var(--x); top:var(--y);
+  transform:translate(-50%,-50%); width:clamp(44px,9%,52px); aspect-ratio:1;
+  font-size:clamp(20px,2.05vw,25px); font-weight:900; line-height:1;
+  font-style:italic; -webkit-text-stroke:.05em}
+.pin::before {content:""; position:absolute; inset:3px; z-index:-1; border:3px solid var(--ink);
+  box-shadow:2px 3px var(--ink); border-radius:50%; background:var(--paper)}
+.pin:hover::before {background:var(--theme)}
+.pin[aria-pressed="true"]::before {background:var(--sun); inset:0; box-shadow:3px 4px var(--ink)}
+.pin[aria-pressed="true"]::after {content:""; position:absolute; inset:-17%; z-index:-2;
+  background:repeating-conic-gradient(var(--ink) 0 4deg,transparent 4deg 30deg); border-radius:50%;
+  mask:radial-gradient(circle closest-side, transparent 83%,black 84%)}
+@media (max-width:359px) {
+  .pin[aria-pressed="true"]::after {inset:-9%}
+}
+
+/* Путь «Птицы» и ориентиры */
+.totals,.leg,.walk-tabs,.walk-head,.scenic-list button {display:flex; align-items:center}
+.totals {gap:.56em; margin-top:13px; padding:7px 15px; width:fit-content; max-width:100%; align-items:center;
+  border:2px solid; background:var(--sun); font-size:clamp(15px,1.39vw,18px); border-radius:24px; box-shadow:2px 2px}
+.totals svg {width:1.75em}
+.walk-tabs {margin-bottom:15px; scroll-margin-top:12px; gap:7px}
+.walk-tabs button {flex:1; min-height:44px; font-size:17px; font-weight:900; background:var(--paper); border:2px solid;
+  border-radius:24px; box-shadow:2px 2px}
+.walk-tabs button:first-child {flex:1.6}
+.walk-tabs button:hover,.leg:hover,.scenic-list button:hover {background:var(--pink)}
+.walk-tabs [aria-pressed=true],.leg[aria-pressed=true] {background:var(--sun)}
+.sight-pin {position:absolute; aspect-ratio:1; transform:translate(-50%,-50%);
+  filter:drop-shadow(-1px -1px 0 var(--paper)) drop-shadow(2px 2px 0 var(--paper))}
+.sight-pin:hover,.sight-pin:focus-visible {transform:translate(-50%,-50%) scale(1.12) rotate(-5deg)}
+.sight-pin .sight-art {pointer-events:none}
+.walk-note {font-size:14px; margin-top:15px; text-wrap:pretty; line-height:1.42}
+.walk-info {margin:16px 0 8px; padding:15px 18px 11px; border-radius:18px; border:2px solid; background:#fffaf0; box-shadow:3px 3px}
+.walk-head {gap:10px; justify-content:space-between; font-size:clamp(21px,1.8vw,26px);
+  font-weight:900; font-style:italic; letter-spacing:-.035em; line-height:1.08}
+.leg-note {margin:0 0 12px; padding-left:10px; border-left:5px solid var(--theme); font-weight:bold}
+.walk-head button {flex:none; margin:-10px -8px -7px 0; width:44px; height:44px; font-size:30px; font-style:normal}
+.walk-destination {font-weight:bold; margin:5px 0 9px; font-size:15px}
+.walk-info summary,.show-leg,.walk-go {font-weight:bold; font-size:15px; cursor:pointer; padding:12px 0; min-height:44px}
+.walk-info details {border-block:1px dashed; margin:13px 0 0}
+.walk-info details button {width:100%; display:flex; align-items:center; justify-content:space-between; text-align:left;
+  font-size:14px; border-top:1px solid #18141e35; min-height:44px; gap:10px; line-height:1.1}
+.walk-info details button {padding:8px 0}
+.walk-info details button b {white-space:nowrap}
+.walk-info details small {display:block; font-size:13px; line-height:1.25; margin-top:4px}
+.walk-info details > small {margin:0 0 12px}
+.walk-key {flex-wrap:wrap; gap:6px 11px}
+.walk-key.indoors::before {display:none}
+.walk-key::before {margin-right:-6px}
+.cross::before {content:''; display:inline-block; width:8px; height:8px; border-radius:50%;
+  border:2px solid var(--ink); margin-right:4px; vertical-align:-1px; background:white}
+.cross.light::before {background:#96edb3}
+.cross.under::before {background:#aba2ff}
+.walk-info details button:is(:hover,:focus-visible) {background:var(--sun)}
+.walk-go,.show-leg {display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:4px}
+.leg {position:relative; font-size:15px; padding:0 14px; margin:0 0 12px 46px; height:40px;
+  border:1.8px solid; gap:9px; border-radius:22px; font-weight:bold}
+.leg::before {content:''; position:absolute; width:3px; height:100%; left:-27px;
+  background:repeating-linear-gradient(to bottom,var(--ink) 0 5px,transparent 5px 10px)}
+.leg svg {width:21px}
+.leg svg:last-child {width:17px; transform:rotate(-90deg)}
+.scenic {padding-bottom:34px}
+.scenic-list {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.scenic-list button {text-align:left; gap:10px; font-size:clamp(17px,1.42vw,20px); line-height:1.1; letter-spacing:-.03em; font-weight:bold;
+  padding:12px; border:2px solid; border-radius:17px; box-shadow:3px 3px}
+.scenic-list button .sight-art {width:32%; flex:none}
+.scenic-list button svg:last-child {width:19px; flex:none; margin-left:auto; transform:rotate(-90deg)}
+@media (max-width:960px) {
+  .scenic-list {grid-template-columns:1fr 1fr}
+  .scenic-list button .sight-art {width:68px}
+  .walk-tabs {gap:5px}
+  .walk-tabs button {font-size:15px}
+  .walk-tabs button:first-child {flex:1.85}
+  .leg {font-size:14px; margin-left:42px}
+  .leg::before {left:-24px}
+}
+@media (max-width:730px) {
+  .totals {font-size:clamp(13px,3.65vw,17px); margin-top:12px; padding:6px 12px; gap:.52em}
+  .walk-tabs {margin-bottom:10px}
+  .walk-tabs button {min-height:40px; font-size:14px}
+  .walk-info {padding:14px 14px 7px}
+  .scenic {max-width:500px; padding-bottom:27px}
+  .scenic-list {gap:13px}
+  .scenic-list button {position:relative; flex-direction:column; gap:7px; padding:12px 7px; font-size:16px; text-align:center}
+  .scenic-list button .sight-art {width:72px}
+  .scenic-list button svg:last-child {position:absolute; right:7px; top:7px}
+  .walk-note {font-size:13px}
+  .leg {margin-bottom:10px}
+}
+@media (max-width:359px) {
+  .totals {gap:.43em; padding:6px 10px}
+  :is([data-theme=craft],[data-theme=irish]) .totals {font-size:12px; gap:.3em; padding-inline:6px}
+  .walk-tabs button {font-size:13px}
+  .leg {font-size:13px; padding-inline:11px}
+}
